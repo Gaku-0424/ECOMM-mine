@@ -2,45 +2,20 @@
 
 session_start();
 
-$supported = ['ja', 'en'];
+require __DIR__ . '/Language.php';
+require __DIR__ . '/function.php';
 
 // ボタンが押されたとき
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $chosen = $_POST['language'] ?? '';
-
-    if (in_array($chosen, $supported, true)) {
-        $_SESSION['language'] = $chosen;
-    }
+    $chosen = is_string($_POST['language'] ?? null) ? $_POST['languge'] : '';
+    Language::set($chosen);
 
     header('Location: ' . $_SERVER['REQUEST_URI']);
     exit;
 }
 
-// 今の言語を決める
-$language = $_SESSION['language'] ?? 'en';
-
-if (!in_array($language, $supported, true)) {
-    $language = 'en';
-}
-
-$translate = require __DIR__ . '/lang/' . $language . '.php';
-
-function __($key) {
-    global $translate;
-
-    $keys = explode('.', $key);
-    $value = $translate;
-
-    foreach ($keys as $part) {
-        if (!is_array($value) || !array_key_exists($part, $value)) {
-            return $key;
-        }
-
-        $value = $value[$part];
-    }
-
-    return $value;
-}
+$language = Language::getCurrent();
+$translate =require __DIR__ . '/lang/' . $language . 'php';
 
 $next = $language === 'ja' ? 'en' : 'ja';
 

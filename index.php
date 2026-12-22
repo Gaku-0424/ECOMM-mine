@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $language = Language::getCurrent();
-$translate =require __DIR__ . '/lang/' . $language . 'php';
+$translate = require __DIR__ . '/lang/' . $language . '.php';
 
 $next = $language === 'ja' ? 'en' : 'ja';
 

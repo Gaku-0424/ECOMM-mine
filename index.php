@@ -7,7 +7,7 @@ require __DIR__ . '/function.php';
 
 // ボタンが押されたとき
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $chosen = is_string($_POST['language'] ?? null) ? $_POST['languge'] : '';
+    $chosen = is_string($_POST['language'] ?? null) ? $_POST['language'] : '';
     Language::set($chosen);
 
     header('Location: ' . $_SERVER['REQUEST_URI']);
